@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-scripts/
+.expo/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db

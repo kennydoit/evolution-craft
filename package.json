@@ -1,0 +1,43 @@
+{
+  "name": "evolution-craft",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "engine:seed": "ts-node --project tsconfig.scripts.json -r dotenv/config scripts/seedDatabase.ts",
+    "engine:test": "ts-node --project tsconfig.scripts.json -r dotenv/config scripts/testEngine.ts",
+    "test:openai": "ts-node --project tsconfig.scripts.json -r dotenv/config scripts/testOpenAI.ts",
+    "exp:generate": "ts-node --project tsconfig.scripts.json -r dotenv/config scripts/experiments/generateCombinations.ts",
+    "exp:populate": "ts-node --project tsconfig.scripts.json -r dotenv/config scripts/experiments/populateEvolutions.ts",
+    "exp:export": "ts-node --project tsconfig.scripts.json scripts/experiments/exportCSV.ts"
+  },
+  "dependencies": {
+    "expo": "~54.0.33",
+    "expo-constants": "~18.0.13",
+    "expo-linking": "~8.0.11",
+    "expo-router": "~6.0.23",
+    "expo-sqlite": "~16.0.4",
+    "expo-status-bar": "~3.0.9",
+    "openai": "^4.85.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-web": "^0.21.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@types/node": "^22.13.0",
+    "@types/react": "~19.1.0",
+    "@types/sql.js": "^1.4.9",
+    "babel-plugin-dotenv": "^0.1.1",
+    "dotenv": "^16.4.7",
+    "sql.js": "^1.12.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.2"
+  }
+}

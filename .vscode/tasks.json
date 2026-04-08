@@ -1,0 +1,33 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "npm install",
+			"type": "shell",
+			"command": "npm install --legacy-peer-deps",
+			"group": "build"
+		},
+		{
+			"label": "npm install (with PATH)",
+			"type": "shell",
+			"command": "$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('PATH','User'); npm install --legacy-peer-deps",
+			"group": "build"
+		},
+		{
+			"label": "expo start",
+			"type": "shell",
+			"command": "$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('PATH','User'); npx expo start --clear",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "expo start clean",
+			"type": "shell",
+			"command": "$env:PATH = [System.Environment]::GetEnvironmentVariable('PATH','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('PATH','User'); $p = Get-NetTCPConnection -LocalPort 8081,8082,8083,8084 -ErrorAction SilentlyContinue; $p | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Start-Sleep -Seconds 1; npx expo start --clear --port 8082",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
